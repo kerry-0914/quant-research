@@ -1,0 +1,1 @@
+"""Personal quantitative research package."""
