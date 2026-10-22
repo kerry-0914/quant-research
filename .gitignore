@@ -219,3 +219,23 @@ __marimo__/
 
 # Local research datasets (keep source packages named data tracked)
 /data/
+
+# Local research outputs and credentials (Task 12F)
+/reports/
+/artifacts/
+/tmp/
+/temp/
+.env.*
+/.aws/
+/.ssh/
+/.codex/
+*.pem
+*.key
+credentials.json
+credentials.*.json
+secrets.json
+secrets.*.json
+/secrets/
+.netrc
+*.p12
+*.pfx

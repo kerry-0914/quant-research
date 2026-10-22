@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "experiment_id": "close_sma96_sign_synthetic",
+  "mode": "synthetic",
+  "dataset": {
+    "schema_version": 1,
+    "instrument": "BTCUSDT",
+    "market": "binance_usdm_perpetual",
+    "base_minutes": 15,
+    "start_inclusive": "2020-01-01T00:00:00+00:00",
+    "end_exclusive": "2020-01-04T00:00:00+00:00",
+    "input_kind": "synthetic_fixture",
+    "artifact_id": "close_sma96_synthetic_v1",
+    "relative_path": null,
+    "manifest_relative_path": null,
+    "synthetic_fixture_id": "close_sma96_v1"
+  },
+  "alpha": {
+    "id": "close_sma",
+    "version": "1",
+    "parameters": {
+      "window": 96
+    },
+    "signal_minutes": 15
+  },
+  "strategy": {
+    "id": "sign",
+    "version": "1",
+    "parameters": {},
+    "rebalance_minutes": 15
+  },
+  "initial_equity": 100000,
+  "cost_scenarios": [
+    {
+      "id": "primary",
+      "fee_rate": 0.0004,
+      "slippage_bps": 1
+    },
+    {
+      "id": "zero_cost",
+      "fee_rate": 0,
+      "slippage_bps": 0
+    },
+    {
+      "id": "fee_only",
+      "fee_rate": 0.0004,
+      "slippage_bps": 0
+    },
+    {
+      "id": "higher_slip",
+      "fee_rate": 0.0004,
+      "slippage_bps": 2
+    }
+  ],
+  "funding_mode": "excluded",
+  "terminal_policy": "flatten_last_open",
+  "fill_policy": "full",
+  "risk_policy": "halt_on_nonpositive_mark",
+  "research": {
+    "enabled": false,
+    "target": null,
+    "groups": [],
+    "inference": null
+  },
+  "seed": 20261013,
+  "output_root": ".cache/experiments",
+  "reporting": {
+    "html": true
+  }
+}
