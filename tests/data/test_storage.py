@@ -11,7 +11,7 @@ from quant_research.data.storage import load_ohlcv, save_ohlcv
 @pytest.fixture
 def candles() -> pd.DataFrame:
     return pd.DataFrame({
-        "timestamp": pd.date_range("2026-01-01", periods=3, freq="15min", tz="UTC"),
+        "timestamp": pd.date_range("2020-01-01", periods=3, freq="15min", tz="UTC"),
         "open": [100.25, 101.5, 102.0],
         "high": [103, 104, 105],
         "low": [99, 100, 101],
@@ -34,10 +34,10 @@ def test_load_independent_csv(tmp_path: Path) -> None:
     path = tmp_path / "external.csv"
     path.write_text(
         "timestamp,open,high,low,close,volume\n"
-        "2026-01-01T00:00:00Z,100.25,103,99,101.5,10.5\n", encoding="utf-8",
+        "2020-01-01T00:00:00Z,100.25,103,99,101.5,10.5\n", encoding="utf-8",
     )
     result = load_ohlcv(path)
-    assert result.loc[0, "timestamp"] == pd.Timestamp("2026-01-01T00:00:00Z")
+    assert result.loc[0, "timestamp"] == pd.Timestamp("2020-01-01T00:00:00Z")
     assert result.iloc[0, 1:].tolist() == [100.25, 103, 99, 101.5, 10.5]
     assert all(pd.api.types.is_numeric_dtype(result[c]) for c in OHLCV_COLUMNS[1:])
 
@@ -72,10 +72,11 @@ def test_save_normalizes_without_mutation_or_index(tmp_path: Path, candles: pd.D
     assert_frame_equal(load_ohlcv(path), candles, check_dtype=False, check_exact=True)
 
 
-def test_load_normalizes_column_order(tmp_path: Path, candles: pd.DataFrame) -> None:
+def test_load_rejects_non_timestamp_first_header(tmp_path: Path, candles: pd.DataFrame) -> None:
     path = tmp_path / "reordered.csv"
     candles.loc[:, list(reversed(OHLCV_COLUMNS))].to_csv(path, index=False)
-    assert_frame_equal(load_ohlcv(path), candles, check_dtype=False, check_exact=True)
+    with pytest.raises(ValueError, match="timestamp-first"):
+        load_ohlcv(path)
 
 
 def test_nested_directories(tmp_path: Path, candles: pd.DataFrame) -> None:
@@ -124,7 +125,7 @@ def test_invalid_stored_data(tmp_path: Path, candles: pd.DataFrame, kind: str) -
         load_ohlcv(path)
 
 
-@pytest.mark.parametrize("timestamp", ["2026-01-01T00:00:00", "2026-01-01T08:00:00+08:00", "badZ"])
+@pytest.mark.parametrize("timestamp", ["2020-01-01T00:00:00", "2020-01-01T08:00:00+08:00", "badZ"])
 def test_invalid_timestamp(tmp_path: Path, candles: pd.DataFrame, timestamp: str) -> None:
     candles["timestamp"] = timestamp
     path = tmp_path / "timestamp.csv"
@@ -135,7 +136,7 @@ def test_invalid_timestamp(tmp_path: Path, candles: pd.DataFrame, timestamp: str
 
 @pytest.mark.parametrize("content", [
     "", 'timestamp,open,high,low,close,volume\n"unterminated',
-    "timestamp,open,high,low,close,volume\n2026-01-01T00:00:00Z,100,102,99,101,10,extra\n",
+    "timestamp,open,high,low,close,volume\n2020-01-01T00:00:00Z,100,102,99,101,10,extra\n",
 ])
 def test_malformed_csv(tmp_path: Path, content: str) -> None:
     path = tmp_path / "malformed.csv"

@@ -1,0 +1,76 @@
+{
+  "task": "10A",
+  "date_local": "2026-10-13",
+  "timezone": "Asia/Taipei",
+  "status": "complete",
+  "scope": "Static repository inventory and new documentation only",
+  "counts": {
+    "python": 57,
+    "package": 18,
+    "scripts": 12,
+    "configured_test_modules": 21,
+    "cache_python": 6,
+    "cache_test_modules": 1,
+    "root_and_research_documents": 11
+  },
+  "completeness": "Recursive owned-Python paths agree with inventory; excludes third-party venv,bytecode and synthetic scratch copies. Every inventoried file has its own report section. A-J sections and local links verified.",
+  "input_preservation": {
+    "source_and_document_size_mtime_checks": 68,
+    "all_unchanged": true,
+    "frozen_task7_digest_comparisons": {
+      "docs/research/task7b2a_backtest_protocol.md": true,
+      "docs/research/task7b2a_config.json": true,
+      "src/quant_research/backtest/config.py": true,
+      "src/quant_research/backtest/execution.py": true,
+      "src/quant_research/backtest/ledger.py": true,
+      "src/quant_research/research/features.py": true,
+      "src/quant_research/research/periods.py": true,
+      "src/quant_research/research/rolling_rank.py": true
+    },
+    "validation_protocol_existing_digest_matches": true
+  },
+  "safety": {
+    "existing_files_modified": false,
+    "project_modules_imported": false,
+    "pytest_executed": false,
+    "historical_pipeline_executed": false,
+    "new_alpha_calculation": false,
+    "backtest": false,
+    "bootstrap": false,
+    "raw_market_observations_read": false,
+    "oos_market_observations_read": false,
+    "market_data_copied": false,
+    "frozen_artifacts_regenerated": false,
+    "dependency_changes": false,
+    "git_mutation": false
+  },
+  "limitations": [
+    "No Linux Git repository",
+    "No Linux data directory",
+    "External Windows Task6 numerical artifacts not reopened",
+    "Test successes are retained records,not freshly rerun",
+    "Preservation metadata covers inventoried source/docs; no claim of rehashing every saved ledger/environment file"
+  ],
+  "outputs": [
+    {
+      "path": "docs/architecture/task10a_environment_and_artifacts.md",
+      "bytes": 9646
+    },
+    {
+      "path": "docs/architecture/task10a_file_inventory.md",
+      "bytes": 68915
+    },
+    {
+      "path": "docs/architecture/task10a_inventory.json",
+      "bytes": 208415
+    },
+    {
+      "path": "docs/architecture/task10a_repository_inventory.md",
+      "bytes": 26055
+    },
+    {
+      "path": "docs/architecture/task10a_tests.md",
+      "bytes": 34816
+    }
+  ]
+}

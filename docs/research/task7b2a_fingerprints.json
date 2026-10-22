@@ -1,0 +1,17 @@
+{
+  "algorithm": "SHA-256",
+  "files": {
+    "docs/research/task7b2a_backtest_protocol.md": "2ed8c1ed99a2e0c158a07399bbfa9a6bb2232cdde6b8c73362bfc9a0b8a6619d",
+    "docs/research/task7b2a_config.json": "12dd75c63eba9051e868b3473219e989db3a3abad9592a7bea5650f42bf6f2f2",
+    "src/quant_research/backtest/config.py": "6f13c87449ee633478ed66176f394bb7bc8d45e239eef867ebf5b144c3953c91",
+    "src/quant_research/backtest/execution.py": "5d27aa220abaa1379443033c731ee29e68446c05103945f70072e9d93c23def5",
+    "src/quant_research/backtest/ledger.py": "b2436c643b423df99b958107d5a6a99469932cfe3e6c9646e82d64b0f6e3539a",
+    "src/quant_research/research/features.py": "026dc100dea8c68914a2429894cee8cdaa7710dec4111ea931528a3af08adf22",
+    "src/quant_research/research/periods.py": "fba583bf704e69d9b54dc4f0419e9f3c93c64bb98b6a3fd574783af3881cb4c8",
+    "src/quant_research/research/rolling_rank.py": "3c41930325c5378f69a617703e2c989c4f66bb4d30c03b72d51f374dc194f7b8"
+  },
+  "freeze_date_local": "2026-10-09",
+  "protocol_id": "task7b2a-development-v1",
+  "scope": "actual UTF-8 document/config/source bytes; manifest excluded; no market files accessed",
+  "timezone": "Asia/Taipei"
+}

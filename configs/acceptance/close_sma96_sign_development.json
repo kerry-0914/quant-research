@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "experiment_id": "close_sma96_sign_development",
+  "mode": "development",
+  "dataset": {
+    "schema_version": 1,
+    "instrument": "BTCUSDT",
+    "market": "binance_usdm_perpetual",
+    "base_minutes": 15,
+    "start_inclusive": "2020-01-01T00:00:00+00:00",
+    "end_exclusive": "2020-02-01T00:00:00+00:00",
+    "input_kind": "development_csv",
+    "artifact_id": "btc_usdm_15m_jan2020_development_v1",
+    "relative_path": "development/BTCUSDT/15m/20200101_20200201/ohlcv.csv",
+    "manifest_relative_path": "development/BTCUSDT/15m/20200101_20200201/manifest.json",
+    "synthetic_fixture_id": null
+  },
+  "alpha": {
+    "id": "close_sma",
+    "version": "1",
+    "parameters": {
+      "window": 96
+    },
+    "signal_minutes": 15
+  },
+  "strategy": {
+    "id": "sign",
+    "version": "1",
+    "parameters": {},
+    "rebalance_minutes": 15
+  },
+  "initial_equity": 100000,
+  "cost_scenarios": [
+    {
+      "id": "primary",
+      "fee_rate": 0.0004,
+      "slippage_bps": 1
+    },
+    {
+      "id": "zero_cost",
+      "fee_rate": 0,
+      "slippage_bps": 0
+    },
+    {
+      "id": "fee_only",
+      "fee_rate": 0.0004,
+      "slippage_bps": 0
+    },
+    {
+      "id": "higher_slip",
+      "fee_rate": 0.0004,
+      "slippage_bps": 2
+    }
+  ],
+  "funding_mode": "excluded",
+  "terminal_policy": "flatten_last_open",
+  "fill_policy": "full",
+  "risk_policy": "halt_on_nonpositive_mark",
+  "research": {
+    "enabled": false,
+    "target": null,
+    "groups": [],
+    "inference": null
+  },
+  "seed": 20261013,
+  "output_root": ".cache/experiments",
+  "reporting": {
+    "html": true
+  }
+}
